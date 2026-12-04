@@ -1,88 +1,55 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 
 interface CopyButtonProps {
-  text: string;
+  value: string;
   label?: string;
   copiedLabel?: string;
   className?: string;
 }
 
 export function CopyButton({
-  text,
-  label = "Copy",
+  value,
+  label = "Copy Prompt",
   copiedLabel = "Copied",
   className = "",
 }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
-  const [transitioning, setTransitioning] = useState(false);
-  const timerRef = useRef<number | null>(null);
 
-  useEffect(() => {
-    return () => {
-      if (timerRef.current) window.clearTimeout(timerRef.current);
-    };
-  }, []);
-
-  const handleCopy = async () => {
+  async function handleCopy() {
     try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      const area = document.createElement("textarea");
-      area.value = text;
-      area.style.position = "fixed";
-      area.style.opacity = "0";
-      document.body.appendChild(area);
-      area.select();
-      document.execCommand("copy");
-      document.body.removeChild(area);
-    }
-
-    setTransitioning(true);
-    window.setTimeout(() => {
+      await navigator.clipboard.writeText(value);
       setCopied(true);
-      setTransitioning(false);
-    }, 65);
-
-    if (timerRef.current) window.clearTimeout(timerRef.current);
-    timerRef.current = window.setTimeout(() => {
-      setTransitioning(true);
-      window.setTimeout(() => {
-        setCopied(false);
-        setTransitioning(false);
-      }, 65);
-    }, 1800);
-  };
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      const textarea = document.createElement("textarea");
+      textarea.value = value;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    }
+  }
 
   return (
     <button
       type="button"
       onClick={handleCopy}
-      aria-live="polite"
-      aria-label={copied ? `${copiedLabel} to clipboard` : `${label} to clipboard`}
-      className={`inline-flex h-8 items-center justify-center gap-1.5 rounded-full border px-3 mbm-m text-[10px] cursor-pointer select-none transition-all duration-150 active:scale-[0.97] ${
+      aria-label={copied ? copiedLabel : label}
+      className={`inline-flex items-center justify-center gap-2 min-h-[40px] px-4 rounded-full text-xs font-medium transition-transform duration-150 active:scale-[0.97] cursor-pointer ${
         copied
-          ? "border-gold bg-gold text-obsidian font-semibold"
-          : "border-rule-strong bg-elevated text-ink-secondary hover:border-gold hover:text-ink"
+          ? "bg-gold text-obsidian border border-gold"
+          : "bg-recessed text-ink border border-rule-strong hover:border-gold/60"
       } ${className}`}
     >
-      <span
-        className="inline-flex items-center gap-1.5"
-        style={{
-          transition: "filter 140ms ease, opacity 140ms ease",
-          filter: transitioning ? "blur(2px)" : "blur(0px)",
-          opacity: transitioning ? 0.65 : 1,
-        }}
-      >
-        {copied ? (
-          <Check className="h-3 w-3 stroke-[2.25]" aria-hidden="true" />
-        ) : (
-          <Copy className="h-3 w-3 stroke-[1.75]" aria-hidden="true" />
-        )}
-        <span>{copied ? copiedLabel : label}</span>
-      </span>
+      {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+      <span>{copied ? copiedLabel : label}</span>
     </button>
   );
 }

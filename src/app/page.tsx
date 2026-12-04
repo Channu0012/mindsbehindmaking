@@ -1,199 +1,262 @@
-import React, { Suspense } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Layers, Radio, Sparkles } from "lucide-react";
 import { MbmMark } from "@/components/brand/MbmMark";
-import { HeroSection } from "@/components/home/HeroSection";
-import { CraftComparisonSlider } from "@/components/home/CraftComparisonSlider";
-import { MakingProcessWorkbench } from "@/components/home/MakingProcessWorkbench";
-import { SearchArchiveSection } from "@/components/home/SearchArchiveSection";
-import { DispatchesCarousel } from "@/components/home/DispatchesCarousel";
-import { TopicQueueSection } from "@/components/home/TopicQueueSection";
-import { EpisodeCoverArtwork } from "@/components/studio/EpisodeCoverArtwork";
-import { PromptVaultExplorer } from "@/components/studio/PromptVaultExplorer";
 import { RevealBlock } from "@/components/ui/MotionPrimitives";
-import { BUILD_EPISODES } from "@/data/builds";
-import { PROMPT_ITEMS } from "@/data/prompts";
+import { ThumbnailImage } from "@/components/ui/ThumbnailImage";
+import { readCmsData } from "@/lib/cms-store";
 
-const TICKER_ITEMS = [
-  "EP.001 — Designing MindsBehindMaking Without AI Slop",
-  "PRM-01 — Three-Layer Obsidian & Gold Token Architect",
-  "EP.002 — Zero-Latency Command Palettes & Keyboard UX",
-  "PRM-02 — Critically Damped Springs & GPU Motion",
-  "EP.003 — Code-Driven 16:9 YouTube Packaging Studio",
-  "Minds ∩ Making — Where Thinking Meets Craft",
-];
+export const dynamic = "force-dynamic";
 
-export default function HomePage() {
-  const tickerList = [...TICKER_ITEMS, ...TICKER_ITEMS];
+export default async function HomePage() {
+  const cms = await readCmsData();
+  const featuredEpisodes = cms.episodes.slice(0, 3);
+  const featuredPlaybooks = cms.prompts.slice(0, 3);
+  const featuredPartners = cms.partners.slice(0, 4);
 
   return (
-    <div>
-      {/* Full-Viewport Cinema Hero */}
-      <HeroSection />
+    <div className="relative">
+      {/* Subtle obsidian drafting background in top fold */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[560px] mbm-draft-grid opacity-55" />
 
-      {/* Continuous Horizontal Ticker */}
-      <div className="border-b border-rule bg-deep overflow-hidden py-4" aria-hidden="true">
-        <div className="mbm-marq">
-          {tickerList.map((label, idx) => (
-            <span
-              key={idx}
-              className="inline-flex items-center gap-6 pr-6 mbm-m text-[11px] whitespace-nowrap text-ink-secondary"
-            >
-              <i className="h-1.5 w-1.5 rounded-full bg-gold shrink-0" />
-              {label}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* 01 — Interactive 60fps clip-path Craft Comparison Slider */}
-      <CraftComparisonSlider />
-
-      {/* 02 — Bespoke 16:9 Episode Blueprints */}
-      <section className="border-b border-rule py-24 sm:py-32">
+      {/* 1. Channel Identity & Official Banner */}
+      <section className="relative pt-14 sm:pt-20 pb-16 sm:pb-24">
         <div className="mbm-wrap">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <RevealBlock className="space-y-2">
-              <span className="mbm-m text-gold">02 // SEASON 01 BLUEPRINTS</span>
-              <h2 className="mbm-display text-[clamp(32px,4.8vw,60px)] text-ink">
-                Every video unlocks the{" "}
-                <span className="mbm-serif italic font-normal text-gold">entire</span>{" "}
-                build.
-              </h2>
-            </RevealBlock>
+          <div className="max-w-4xl">
+            <div className="inline-flex items-center gap-3 rounded-full border border-rule bg-elevated/90 px-4 py-2 mb-7">
+              <MbmMark size={18} />
+              <span className="mbm-m text-ink-secondary">
+                {cms.channel.youtubeHandle} · {cms.channel.hostName}
+              </span>
+            </div>
 
+            <h1 className="mbm-display text-[42px] sm:text-[62px] lg:text-[74px] text-ink max-w-3xl">
+              {cms.channel.heroHeadline}
+            </h1>
+
+            <p className="mt-6 text-base sm:text-lg text-ink-secondary leading-relaxed max-w-2xl">
+              {cms.channel.heroSubline}
+            </p>
+
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <Link
+                href="/episodes"
+                className="mbm-btn bg-ink text-obsidian hover:bg-ink/90"
+              >
+                <span>Explore Episodes</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/prompts"
+                className="mbm-btn bg-elevated border border-rule-strong text-ink hover:border-gold/70"
+              >
+                <span>Build Prompts</span>
+              </Link>
+              <a
+                href={cms.channel.youtubeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mbm-btn bg-transparent border border-rule text-ink-secondary hover:text-ink hover:border-rule-strong"
+              >
+                <span>YouTube Channel</span>
+                <ArrowUpRight className="w-4 h-4 text-gold mbm-arr" />
+              </a>
+            </div>
+          </div>
+
+          {/* Official YouTube Channel Banner blended seamlessly into Obsidian canvas */}
+          <RevealBlock delay={0.08} className="mt-12 sm:mt-16">
+            <div className="relative overflow-hidden rounded-2xl border border-rule bg-bg">
+              <Image
+                src="/brand/channel-banner.jpg"
+                alt="Minds Behind Making — Powered by Channu Patil"
+                width={1536}
+                height={864}
+                priority
+                className="w-full h-auto max-h-[420px] object-cover object-center"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg via-transparent to-bg/20"
+              />
+            </div>
+          </RevealBlock>
+        </div>
+      </section>
+
+      {/* 2. Latest Episodes (Thumbnail-first catalog) */}
+      <section className="py-16 sm:py-20 border-t border-rule">
+        <div className="mbm-wrap">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <p className="mbm-m text-gold mb-2">Channel Index</p>
+              <h2 className="mbm-display text-[32px] sm:text-[42px] text-ink">
+                Latest Episodes
+              </h2>
+            </div>
             <Link
-              href="/builds"
-              className="mbm-btn mbm-surface-rim text-ink hover:border-gold"
+              href="/episodes"
+              className="inline-flex items-center gap-2 text-sm text-ink-secondary hover:text-ink transition-colors"
             >
-              <span>All builds</span>
-              <ArrowRight className="h-4 w-4 text-gold" aria-hidden="true" />
+              <span>All episodes ({cms.episodes.length})</span>
+              <ArrowRight className="w-4 h-4 text-gold" />
             </Link>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-            {BUILD_EPISODES.map((ep) => (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {featuredEpisodes.map((episode) => (
               <Link
-                key={ep.id}
-                href={`/builds/${ep.slug}`}
-                className="group flex flex-col gap-3.5 transition-transform duration-300 hover:-translate-y-1.5"
+                key={episode.id}
+                href={`/episodes/${episode.slug}`}
+                className="group mbm-card mbm-card-hover rounded-2xl overflow-hidden flex flex-col"
               >
-                <EpisodeCoverArtwork episode={ep} />
-
-                <div className="flex items-center gap-2.5 mbm-m text-[10px] text-ink-muted">
-                  <span className="text-gold font-semibold">{ep.code}</span>
-                  <span>·</span>
-                  <span>
-                    {ep.publishedLabel} · {ep.metrics.promptsUsed} Prompts
-                  </span>
+                <div className="relative aspect-video w-full overflow-hidden bg-deep border-b border-rule">
+                  <ThumbnailImage
+                    src={episode.thumbnailUrl}
+                    alt={episode.title}
+                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  />
+                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+                    <span className="mbm-m px-2.5 py-1 rounded-full bg-bg/90 border border-rule text-ink">
+                      {episode.season} · EP {episode.number}
+                    </span>
+                    <span className="mbm-m px-2.5 py-1 rounded-full bg-bg/90 border border-rule text-ink-secondary">
+                      {episode.duration}
+                    </span>
+                  </div>
                 </div>
-                <h3 className="text-[22px] font-medium tracking-[-0.03em] leading-[1.12] text-ink group-hover:text-gold transition-colors">
-                  {ep.title}
-                </h3>
-                <p className="m-0 text-[14.5px] leading-[1.55] text-ink-secondary">
-                  {ep.subtitle}
-                </p>
-                <span className="mbm-m text-[10px] text-gold">
-                  Inspect blueprint <span className="mbm-arr">→</span>
-                </span>
+
+                <div className="p-6 flex-1 flex flex-col">
+                  <h3 className="text-lg font-medium tracking-tight text-ink group-hover:text-gold transition-colors line-clamp-2">
+                    {episode.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm text-ink-secondary leading-relaxed line-clamp-2">
+                    {episode.summary}
+                  </p>
+                  <div className="mt-5 pt-4 border-t border-rule flex items-center justify-between">
+                    <span className="mbm-m text-ink-muted">{episode.publishedAt}</span>
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-gold">
+                      <span>View Notes</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
+                  </div>
+                </div>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 03 — Master-Detail Split IDE Prompt Workbench */}
-      <section className="border-b border-rule py-24 sm:py-32 bg-deep/50">
-        <div className="mbm-wrap space-y-10">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <RevealBlock className="space-y-2">
-              <span className="mbm-m text-gold">03 // PROMPT ENGINEERING IDE</span>
-              <h2 className="mbm-display text-[clamp(32px,4.8vw,60px)] text-ink">
-                Presets, diffs &amp;{" "}
-                <span className="mbm-serif italic font-normal text-gold">executable</span>{" "}
-                specs.
-              </h2>
-              <p className="max-w-[56ch] text-[15px] text-ink-secondary">
-                Select any spec on the left, customize variables inline, compare lazy AI prompts vs. expected output, export JSON, or run directly in ChatGPT &amp; Claude.
-              </p>
-            </RevealBlock>
-
+      {/* 3. Studio Pillars: Prompts, Live & Partners */}
+      <section className="py-16 sm:py-20 border-t border-rule bg-elevated/40">
+        <div className="mbm-wrap">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <Link
               href="/prompts"
-              className="mbm-btn bg-gold text-obsidian font-semibold hover:bg-ink"
+              className="group mbm-card mbm-card-hover rounded-2xl p-7 flex flex-col justify-between"
             >
-              <span>Dedicated Lab ({PROMPT_ITEMS.length})</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <div>
+                <div className="w-10 h-10 rounded-xl bg-recessed border border-rule flex items-center justify-center text-gold mb-6">
+                  <Sparkles className="w-4 h-4" />
+                </div>
+                <p className="mbm-m text-ink-muted mb-2">
+                  Playbooks ({featuredPlaybooks.length})
+                </p>
+                <h3 className="text-xl font-medium text-ink">Step-by-Step Prompts</h3>
+                <p className="mt-2.5 text-sm text-ink-secondary leading-relaxed">
+                  Exact build prompts mapped to each episode thumbnail, broken into numbered copyable steps with tool links.
+                </p>
+              </div>
+              <div className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-gold">
+                <span>Open Prompt Library</span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </div>
+            </Link>
+
+            <Link
+              href="/live"
+              className="group mbm-card mbm-card-hover rounded-2xl p-7 flex flex-col justify-between"
+            >
+              <div>
+                <div className="w-10 h-10 rounded-xl bg-recessed border border-rule flex items-center justify-center text-gold mb-6">
+                  <Radio className="w-4 h-4" />
+                </div>
+                <p className="mbm-m text-ink-muted mb-2">
+                  Feed ({cms.livePosts.length} Dispatches)
+                </p>
+                <h3 className="text-xl font-medium text-ink">Live X & Substack Log</h3>
+                <p className="mt-2.5 text-sm text-ink-secondary leading-relaxed">
+                  Daily studio writing, architecture thoughts from X, and longer-form Substack dispatches in one quiet stream.
+                </p>
+              </div>
+              <div className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-gold">
+                <span>Read Live Feed</span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </div>
+            </Link>
+
+            <Link
+              href="/partners"
+              className="group mbm-card mbm-card-hover rounded-2xl p-7 flex flex-col justify-between"
+            >
+              <div>
+                <div className="w-10 h-10 rounded-xl bg-recessed border border-rule flex items-center justify-center text-gold mb-6">
+                  <Layers className="w-4 h-4" />
+                </div>
+                <p className="mbm-m text-ink-muted mb-2">
+                  Ecosystem ({cms.partners.length} Partners)
+                </p>
+                <h3 className="text-xl font-medium text-ink">Brand Partners</h3>
+                <p className="mt-2.5 text-sm text-ink-secondary leading-relaxed">
+                  Companies and software platforms featured inside Minds Behind Making builds and channel episodes.
+                </p>
+              </div>
+              <div className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-gold">
+                <span>Explore Partners</span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </div>
             </Link>
           </div>
-
-          <Suspense fallback={<div className="mbm-m text-ink-muted">Loading prompt IDE...</div>}>
-            <PromptVaultExplorer />
-          </Suspense>
         </div>
       </section>
 
-      {/* 04 — Architectural Horizontal Making OS */}
-      <MakingProcessWorkbench />
+      {/* 4. Compact Brand Seal + Partners Strip */}
+      <section className="py-16 sm:py-20 border-t border-rule">
+        <div className="mbm-wrap">
+          <div className="mbm-card rounded-2xl p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="flex items-start sm:items-center gap-5">
+              <div className="w-16 h-16 shrink-0 overflow-hidden rounded-2xl border border-rule bg-bg">
+                <Image
+                  src="/brand/mbm-logo.jpg"
+                  alt="Minds Behind Making Official Logo"
+                  width={128}
+                  height={128}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div>
+                <p className="mbm-m text-gold mb-1.5">Direct Collaboration</p>
+                <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-ink">
+                  Build, sponsor, or pitch a story.
+                </h2>
+                <p className="mt-1.5 text-sm text-ink-secondary max-w-xl">
+                  Currently partnered across {featuredPartners.map((p) => p.name).join(" · ")}.
+                </p>
+              </div>
+            </div>
 
-      {/* Full-Bleed Brushed Gold Atelier Band — Creator Asset Studio */}
-      <section className="bg-gold text-obsidian py-24 sm:py-28 border-b border-rule">
-        <div className="mbm-wrap flex flex-wrap items-center gap-12 lg:gap-16">
-          <div className="flex-1 min-w-[290px] space-y-5">
-            <span className="mbm-m text-obsidian/80 font-semibold">
-              CREATOR TOOLKIT // /STUDIO
-            </span>
-            <h2 className="mbm-display text-[clamp(34px,4.8vw,62px)] text-obsidian">
-              Export YouTube thumbnails &amp; descriptions in{" "}
-              <span className="mbm-serif italic font-normal">seconds.</span>
-            </h2>
-            <p className="max-w-[46ch] text-[16px] leading-[1.6] text-obsidian/85">
-              Built for shipping content fast: an HTML5 Canvas exporter drawing your
-              Circle ∩ Square emblem onto 16:9 YouTube covers, plus a one-click YouTube
-              description and timestamp formatter.
-            </p>
-            <div className="pt-2">
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
               <Link
-                href="/studio"
-                className="mbm-btn min-h-[52px] px-6 bg-obsidian text-ink font-semibold hover:bg-[#1E1E1B]"
+                href="/contact"
+                className="mbm-btn bg-gold text-obsidian font-semibold hover:bg-gold-bright"
               >
-                <span>Open Creator Studio</span>
-                <ArrowRight className="h-4 w-4 text-gold" aria-hidden="true" />
+                <span>Start a Conversation</span>
+                <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
-
-          <div className="flex-1 min-w-[300px] grid grid-cols-[1.5fr_1fr] items-end gap-4">
-            <div className="aspect-[16/10] rounded-[12px] border border-rule-strong bg-obsidian p-5 sm:p-6 text-ink flex flex-col justify-between shadow-[0_28px_60px_rgba(0,0,0,0.35)]">
-              <div className="flex items-center justify-between">
-                <span className="mbm-m text-[9px] text-gold">YOUTUBE · 16:9</span>
-                <MbmMark size={26} />
-              </div>
-              <span className="font-medium tracking-[-0.04em] leading-[1.03] text-[clamp(16px,1.9vw,24px)]">
-                The craft behind making real software.
-              </span>
-              <span className="mbm-m text-[9px] text-ink-muted">
-                EP.001 // MINDS BEHIND MAKING
-              </span>
-            </div>
-
-            <div className="aspect-[4/5] rounded-[14px] border border-rule-strong bg-elevated p-5 text-ink flex flex-col justify-between shadow-[0_28px_60px_rgba(0,0,0,0.35)]">
-              <MbmMark size={26} />
-              <span className="font-medium tracking-[-0.03em] leading-[1.08] text-[clamp(14px,1.5vw,19px)]">
-                Ban AI clichés. Ship taste.
-              </span>
-              <span className="mbm-m text-[9px] text-gold">@MINDSBEHINDMAKING</span>
-            </div>
-          </div>
         </div>
       </section>
-
-      {/* 05 — Universal Search Archive */}
-      <SearchArchiveSection />
-
-      {/* 06 — Field Notes & Community Topic Queue */}
-      <DispatchesCarousel />
-      <TopicQueueSection />
     </div>
   );
 }

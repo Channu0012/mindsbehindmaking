@@ -1,0 +1,285 @@
+{
+  "updatedAt": "2026-12-04T00:00:00.000Z",
+  "channel": {
+    "channelName": "Minds Behind Making",
+    "hostName": "Channu Patil",
+    "youtubeHandle": "@mindsbehindmaking",
+    "youtubeUrl": "https://www.youtube.com/@mindsbehindmaking",
+    "subscribeUrl": "https://www.youtube.com/@mindsbehindmaking?sub_confirmation=1",
+    "xHandle": "@mindsbehindmaking",
+    "xUrl": "https://x.com/mindsbehindmaking",
+    "substackName": "Minds Behind Making Notes",
+    "substackUrl": "https://mindsbehindmaking.substack.com",
+    "email": "hello@mindsbehindmaking.com",
+    "location": "Bengaluru, India",
+    "heroHeadline": "Where curious minds build real software.",
+    "heroSubline": "YouTube breakdowns, exact step-by-step prompts used in each build, and unedited essays from Channu Patil."
+  },
+  "episodes": [
+    {
+      "id": "ep-01",
+      "slug": "design-systems-that-ship-fast",
+      "number": "01",
+      "season": "S01",
+      "title": "How I Architect a Single-Theme Obsidian Design System From Scratch",
+      "summary": "A practical teardown of darkroom contrast ratios, semantic color tokens, typography scale, and eliminating bloated CSS.",
+      "description": "Most software looks noisy because every screen fights for attention. In this episode, we walk through how Minds Behind Making sets up a single-theme obsidian system with warm cream ink, brushed amber accents, and three CSS layers that scale across web apps without visual drift.",
+      "takeaways": [
+        "Match background obsidian value directly to your hero visual seam",
+        "Audit muted label colors for WCAG AA readability before coding pages",
+        "Build three token tiers once: palette primitives, semantic roles, and interaction easings"
+      ],
+      "youtubeUrl": "https://www.youtube.com/@mindsbehindmaking",
+      "videoId": "",
+      "thumbnailUrl": "/thumbnails/ep-01.svg",
+      "duration": "18:42",
+      "publishedAt": "2026-11-28",
+      "tags": ["Design Systems", "Typography", "Obsidian UI"],
+      "featured": true
+    },
+    {
+      "id": "ep-02",
+      "slug": "prompt-to-product-build-pipeline",
+      "number": "02",
+      "season": "S01",
+      "title": "From Blank Repo to Deployed Web App: My Exact Step-by-Step Build Pipeline",
+      "summary": "How I break ambiguous product specs into tiny sequential prompts paired with the right IDE, schema, and hosting stack.",
+      "description": "Generating an entire app in one giant prompt guarantees brittle UI and dead buttons. Here is the exact multi-step workflow used on the channel: architecture brief first, database & API contract second, responsive shells third, and verification checks last.",
+      "takeaways": [
+        "Split architecture, API persistence, and interface polish into separate short prompts",
+        "Keep data schemas typed in TypeScript before writing any UI card",
+        "Verify typecheck, production build, and live API auth before pushing to Git"
+      ],
+      "youtubeUrl": "https://www.youtube.com/@mindsbehindmaking",
+      "videoId": "",
+      "thumbnailUrl": "/thumbnails/ep-02.svg",
+      "duration": "22:15",
+      "publishedAt": "2026-11-19",
+      "tags": ["Workflow", "Prompt Craft", "Next.js"],
+      "featured": true
+    },
+    {
+      "id": "ep-03",
+      "slug": "motion-that-respects-speed",
+      "number": "03",
+      "season": "S01",
+      "title": "Subtle Interface Motion: Why Restraint Beats Flashy Animations",
+      "summary": "Building crisp tactile buttons, reduced-motion accessibility, and hardware-accelerated transitions that feel expensive.",
+      "description": "Motion should confirm physical intent rather than slow down navigation. We examine pointer-gated hover states, active press feedback, transform-only transitions, and how editorial restraint keeps reading fast across desktop and mobile.",
+      "takeaways": [
+        "Gate hover lifts with @media (hover: hover) and (pointer: fine) for mobile ergonomics",
+        "Use opacity and transform transitions rather than transition-all",
+        "Always honor prefers-reduced-motion across CSS and Framer Motion"
+      ],
+      "youtubeUrl": "https://www.youtube.com/@mindsbehindmaking",
+      "videoId": "",
+      "thumbnailUrl": "/thumbnails/ep-03.svg",
+      "duration": "14:08",
+      "publishedAt": "2026-11-08",
+      "tags": ["Motion Craft", "Frontend", "Accessibility"],
+      "featured": true
+    }
+  ],
+  "prompts": [
+    {
+      "id": "prm-01",
+      "slug": "obsidian-design-system-playbook",
+      "episodeSlug": "design-systems-that-ship-fast",
+      "number": "01",
+      "title": "Obsidian Design System Playbook",
+      "subtitle": "Used in Episode 01 · Single-theme tokens + type hierarchy",
+      "summary": "Use these three short prompts in order to lock your palette tokens, typography pairing, and card elevation before generating components.",
+      "youtubeUrl": "https://www.youtube.com/@mindsbehindmaking",
+      "thumbnailUrl": "/thumbnails/ep-01.svg",
+      "stack": ["Cursor", "Tailwind CSS", "Coolors Contrast"],
+      "publishedAt": "2026-11-28",
+      "steps": [
+        {
+          "id": "prm-01-s1",
+          "stepNumber": 1,
+          "title": "Lock obsidian color & contrast tokens",
+          "prompt": "Define CSS custom properties in globals.css for a single-theme obsidian UI: canvas #050505, elevated card #0E0E0D, recessed well #161614, 1px hairline border #22211E, primary warm cream ink #F4F1EA, muted label #847F75, and brushed amber gold accent #C8933C.",
+          "toolName": "Tailwind CSS",
+          "toolUrl": "https://tailwindcss.com/docs/theme",
+          "note": "Verify small labels meet WCAG AA contrast (at least 4.5:1) against #0E0E0D."
+        },
+        {
+          "id": "prm-01-s2",
+          "stepNumber": 2,
+          "title": "Configure display sans + monospace pairing",
+          "prompt": "Load Inter Tight for tight display headings and JetBrains Mono for technical metadata labels via next/font/google. Do not pass static weight arrays to variable fonts. Set tabular-nums on index counters and dates.",
+          "toolName": "Google Fonts",
+          "toolUrl": "https://fonts.google.com/specimen/Inter+Tight",
+          "note": "Keep line-height tight (0.96) on hero display type and relaxed (1.6) on body copy."
+        },
+        {
+          "id": "prm-01-s3",
+          "stepNumber": 3,
+          "title": "Create hairline surface & tactile button utilities",
+          "prompt": "Add reusable classes for 1px hairline cards (.mbm-card) and pill buttons (.mbm-btn) with active scale(0.97) feedback and pointer-gated hover states using @media (hover: hover) and (pointer: fine).",
+          "toolName": "Cursor IDE",
+          "toolUrl": "https://www.cursor.com",
+          "note": "Avoid generic blur glows; rely on subtle top specular borders for depth."
+        }
+      ]
+    },
+    {
+      "id": "prm-02",
+      "slug": "prompt-to-product-pipeline-playbook",
+      "episodeSlug": "prompt-to-product-build-pipeline",
+      "number": "02",
+      "title": "Prompt-to-Product Build Pipeline",
+      "subtitle": "Used in Episode 02 · Architecture, CMS API, and Deployment",
+      "summary": "The exact four-step sequence used to go from a blank Next.js repository to an admin-editable production deployment.",
+      "youtubeUrl": "https://www.youtube.com/@mindsbehindmaking",
+      "thumbnailUrl": "/thumbnails/ep-02.svg",
+      "stack": ["Next.js", "Upstash Redis", "Vercel"],
+      "publishedAt": "2026-11-19",
+      "steps": [
+        {
+          "id": "prm-02-s1",
+          "stepNumber": 1,
+          "title": "Generate strict TypeScript interfaces first",
+          "prompt": "Create src/types/cms.ts defining strict interfaces for ChannelSettings, Episode (slug, videoId, thumbnailUrl, takeaways), PromptPlaybook (steps array with toolUrl), LivePost, Partner, and ContactMessage before writing any UI.",
+          "toolName": "TypeScript",
+          "toolUrl": "https://www.typescriptlang.org/docs/",
+          "note": "Strict schemas stop hallucinated prop names across routes."
+        },
+        {
+          "id": "prm-02-s2",
+          "stepNumber": 2,
+          "title": "Wire HMAC cookie auth for /admin",
+          "prompt": "Implement stateless HMAC-SHA256 session cookies in Next.js App Router using node:crypto timingSafeEqual against process.env.ADMIN_PASSWORD. Return HTTP 401 when unauthenticated and disallow /admin in robots.ts.",
+          "toolName": "Next.js App Router",
+          "toolUrl": "https://nextjs.org/docs/app/building-your-application/routing/route-handlers",
+          "note": "Fail closed in production if ADMIN_PASSWORD is not configured."
+        },
+        {
+          "id": "prm-02-s3",
+          "stepNumber": 3,
+          "title": "Attach cloud persistence with Upstash Redis",
+          "prompt": "Write a server storage adapter that saves CMS JSON to Upstash Redis REST API when UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN exist, falling back cleanly to local disk JSON during development.",
+          "toolName": "Upstash Redis",
+          "toolUrl": "https://upstash.com/docs/redis/features/restapi",
+          "note": "Includes 1-click JSON export in /admin for manual git backups."
+        },
+        {
+          "id": "prm-02-s4",
+          "stepNumber": 4,
+          "title": "Ship & smoke-test production build",
+          "prompt": "Run npx tsc --noEmit, npm run lint, and npm run build locally, then verify /api/admin/session returns 401 unauthenticated and 200 after sign-in before running vercel --prod.",
+          "toolName": "Vercel CLI",
+          "toolUrl": "https://vercel.com/docs/cli",
+          "note": "Always check production environment variables in Vercel dashboard."
+        }
+      ]
+    },
+    {
+      "id": "prm-03",
+      "slug": "motion-restraint-playbook",
+      "episodeSlug": "motion-that-respects-speed",
+      "number": "03",
+      "title": "High-Speed Motion & Polish Checklist",
+      "subtitle": "Used in Episode 03 · Crisp transitions and reduced motion",
+      "summary": "Short focused prompts for responsive navigation drawers, GPU-only hover motion, and accessible reduced-motion support.",
+      "youtubeUrl": "https://www.youtube.com/@mindsbehindmaking",
+      "thumbnailUrl": "/thumbnails/ep-03.svg",
+      "stack": ["Motion", "Lucide Icons", "Vercel Analytics"],
+      "publishedAt": "2026-11-08",
+      "steps": [
+        {
+          "id": "prm-03-s1",
+          "stepNumber": 1,
+          "title": "Wrap root app in MotionConfig",
+          "prompt": "Wrap the Next.js layout children in MotionConfig reducedMotion='user' and replace all layout-thrashing animations with transform and opacity properties eased at cubic-bezier(0.23, 1, 0.32, 1).",
+          "toolName": "Motion",
+          "toolUrl": "https://motion.dev/docs/react-motion-config",
+          "note": "Keeps navigation crisp even on low-power devices."
+        },
+        {
+          "id": "prm-03-s2",
+          "stepNumber": 2,
+          "title": "Build one-click prompt copy feedback",
+          "prompt": "Build an accessible CopyButton component using navigator.clipboard.writeText with fallback feedback state switching label from 'Copy Prompt' to 'Copied' for 1800ms.",
+          "toolName": "Lucide Icons",
+          "toolUrl": "https://lucide.dev/icons/",
+          "note": "44px minimum touch target for effortless mobile copying."
+        }
+      ]
+    }
+  ],
+  "livePosts": [
+    {
+      "id": "live-01",
+      "platform": "X",
+      "content": "Every software tool feels twice as fast when you strip out five decorative panels and leave only the workflow the user actually came for.",
+      "url": "https://x.com/mindsbehindmaking",
+      "publishedAt": "2026-12-03",
+      "pinned": true
+    },
+    {
+      "id": "live-02",
+      "platform": "Substack",
+      "title": "Taste Is Editing Under Constraints",
+      "content": "Issue #01 — Why shipping small, opinionated web products beats infinite feature lists, and how we structure Season 01 episodes around real code instead of hype.",
+      "url": "https://mindsbehindmaking.substack.com",
+      "publishedAt": "2026-11-29",
+      "pinned": false
+    },
+    {
+      "id": "live-03",
+      "platform": "Note",
+      "title": "Studio Log · Episode Prep",
+      "content": "Switched our entire web catalog to thumbnail-first routing: browse episodes cleanly on the site, read structured build notes, then jump straight to YouTube or grab the exact prompt steps.",
+      "publishedAt": "2026-11-24",
+      "pinned": false
+    },
+    {
+      "id": "live-04",
+      "platform": "X",
+      "content": "Good prompts are mini specifications. Tell the model the exact file boundary, state contract, and what NOT to touch.",
+      "url": "https://x.com/mindsbehindmaking",
+      "publishedAt": "2026-11-18",
+      "pinned": false
+    }
+  ],
+  "partners": [
+    {
+      "id": "prt-01",
+      "name": "Vercel",
+      "category": "Cloud & Edge Hosting",
+      "description": "Frontend cloud platform powering instant preview deployments and global Next.js hosting.",
+      "websiteUrl": "https://vercel.com",
+      "monogram": "V",
+      "featured": true
+    },
+    {
+      "id": "prt-02",
+      "name": "Linear",
+      "category": "Product Architecture",
+      "description": "Fast, focused issue tracking and roadmap discipline for lean engineering teams.",
+      "websiteUrl": "https://linear.app",
+      "monogram": "L",
+      "featured": true
+    },
+    {
+      "id": "prt-03",
+      "name": "Raycast",
+      "category": "Developer Velocity",
+      "description": "Keyboard-first command palette and script automation for daily studio workflows.",
+      "websiteUrl": "https://raycast.com",
+      "monogram": "R",
+      "featured": true
+    },
+    {
+      "id": "prt-04",
+      "name": "Upstash",
+      "category": "Serverless Data",
+      "description": "Zero-config serverless Redis layer backing dynamic episode and prompt updates.",
+      "websiteUrl": "https://upstash.com",
+      "monogram": "U",
+      "featured": true
+    }
+  ],
+  "messages": []
+}

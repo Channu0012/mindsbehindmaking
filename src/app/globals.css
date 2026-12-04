@@ -57,9 +57,9 @@
 }
 
 .mbm-wrap {
-  max-width: 1360px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 0 40px;
+  padding: 0 36px;
 }
 
 @media (max-width: 760px) {
@@ -79,82 +79,52 @@
 .mbm-display {
   font-family: var(--sans);
   font-weight: 500;
-  letter-spacing: -0.052em;
-  line-height: 0.92;
+  letter-spacing: -0.045em;
+  line-height: 0.96;
   font-optical-sizing: auto;
 }
 
 .mbm-serif {
   font-family: var(--serif);
   letter-spacing: -0.015em;
-  line-height: 0.96;
+  line-height: 1;
 }
 
-/* Specular floating glass surface (Apple Material rim light) */
 .mbm-glass-pill {
-  background: rgba(20, 20, 18, 0.74);
-  backdrop-filter: blur(22px) saturate(180%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  background: rgba(14, 14, 13, 0.8);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
   border: 1px solid rgba(244, 241, 234, 0.1);
   box-shadow:
-    inset 0 1px 0 rgba(244, 241, 234, 0.12),
-    0 20px 50px -12px rgba(0, 0, 0, 0.65);
+    inset 0 1px 0 rgba(244, 241, 234, 0.09),
+    0 20px 44px -16px rgba(0, 0, 0, 0.78);
 }
 
-/* Subtle luxury card rim without heavy boxy outlines */
-.mbm-surface-rim {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.028) 0%, rgba(255, 255, 255, 0.008) 100%);
-  border: 1px solid rgba(244, 241, 234, 0.08);
-  box-shadow: inset 0 1px 0 rgba(244, 241, 234, 0.07);
+.mbm-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--rule);
+  box-shadow: inset 0 1px 0 rgba(244, 241, 234, 0.05);
+  transition:
+    border-color 200ms var(--ease-out),
+    transform 240ms var(--ease-out),
+    background-color 200ms var(--ease-out);
 }
 
-/* Masked hero line rise */
-.mbm-word {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: bottom;
-  padding-right: 0.08em;
-  margin-right: -0.08em;
-}
-
-.mbm-word > span {
-  display: inline-block;
-  animation: mbm-wordup 0.95s var(--ease-ed) both;
-}
-
-@keyframes mbm-wordup {
-  from {
-    transform: translateY(108%);
-  }
-  to {
-    transform: translateY(0);
+@media (hover: hover) and (pointer: fine) {
+  .mbm-card-hover:hover {
+    border-color: var(--rule-strong);
+    transform: translateY(-2px);
   }
 }
 
-.mbm-live {
-  width: 7px;
-  height: 7px;
-  border-radius: 9999px;
-  background: var(--gold);
-  display: inline-block;
-  animation: mbm-pulse 2s ease-in-out infinite;
-}
-
-@keyframes mbm-pulse {
-  50% {
-    opacity: 0.25;
-  }
-}
-
-/* Tactile button response */
 .mbm-btn {
   border-radius: 999px;
-  min-height: 46px;
-  padding: 0 24px;
+  min-height: 44px;
+  padding: 0 22px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
   font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
@@ -164,7 +134,7 @@
     background-color 180ms ease,
     color 180ms ease,
     border-color 180ms ease,
-    box-shadow 180ms ease;
+    opacity 180ms ease;
 }
 
 .mbm-btn:active {
@@ -173,62 +143,28 @@
 
 @media (hover: hover) and (pointer: fine) {
   .mbm-btn:hover {
-    transform: translateY(-1.5px);
+    transform: translateY(-1px);
   }
   .mbm-btn:active {
     transform: scale(0.97);
   }
   .mbm-arr {
     display: inline-block;
-    transition: transform 240ms var(--ease-ed);
+    transition: transform 220ms var(--ease-out);
   }
   .group:hover .mbm-arr,
   a:hover .mbm-arr {
-    transform: translate(3px, -3px);
+    transform: translate(2px, -2px);
   }
 }
 
-/* Nav link animated gold rule */
-.mbm-nl {
-  position: relative;
-  padding: 6px 0;
-  font-size: 13.5px;
-  color: var(--ink-secondary);
-  transition: color 180ms ease;
-}
-
-.mbm-nl:hover,
-.mbm-nl.on {
-  color: var(--ink);
-}
-
-/* Subtle horizontal marquee */
-@keyframes mbm-marq {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.mbm-marq {
-  display: flex;
-  width: max-content;
-  animation: mbm-marq 65s linear infinite;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .mbm-marq:hover {
-    animation-play-state: paused;
-  }
-}
-
-/* Precision drafting grid with radial edge fade */
 .mbm-draft-grid {
   background-image:
-    linear-gradient(to right, rgba(244, 241, 234, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(244, 241, 234, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(244, 241, 234, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 241, 234, 0.04) 1px, transparent 1px);
   background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 30%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 75% at 50% 40%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 40%, #000 30%, transparent 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {

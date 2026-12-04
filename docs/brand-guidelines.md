@@ -1,23 +1,9 @@
-# MindsBehindMaking — Brand & Design Specification v4.0
+# MindsBehindMaking Brand System
 
-> Mode: **Pure Obsidian Atelier (`#111111` / `#F4F1EA` / `#C6A46A`)**
-> Mark: **Circle ∩ Square** — *Minds* (Inquiry & Taste) intersecting *Making* (Engineering & Craft) in **Brushed Gold** (`#C6A46A`).
-> Typography: `Inter Tight` (Display & UI) · `Instrument Serif` (Editorial Italic Tension) · `JetBrains Mono` (Metadata, Specs & Prompts)
+**Founder & Host:** Channu Patil  
+**Single Theme:** Obsidian (`#050505`) with Warm Cream (`#F4F1EA`) and Brushed Amber Gold (`#C8933C`).
 
----
-
-## Color Architecture (Obsidian Exclusive)
-
-| Token | Hex | Contrast | Role |
-|-------|-----|----------|------|
-| `--bg` | `#111111` | Base | Primary Obsidian Canvas |
-| `--bg-deep` | `#0B0B0A` | Deep | Footer, Bootloader, Player Frame |
-| `--bg-elevated` | `#171715` | Elevated | Cards, Panels, Prompt Spec Boxes |
-| `--bg-recessed` | `#1E1E1B` | Recessed | Code Wells, Inputs, Tab Tracks |
-| `--ink` | `#F4F1EA` | `16.5:1` | Warm Cream Primary Text |
-| `--ink-secondary` | `#B5B0A4` | `8.6:1` | Body Copy & Subtitles |
-| `--ink-muted` | `#888378` | `4.9:1` | Mono Metadata & Labels |
-| `--rule` | `#262522` | `1px` | Architectural Hairlines |
-| `--rule-strong` | `#3A3832` | `1px` | Active Card & Input Borders |
-| `--gold` | `#C6A46A` | `7.9:1` | Brushed Gold Focal Accent |
-| `--gold-bright` | `#D7B882` | `9.6:1` | Hover Highlights |
+## Logo Rules
+1. Primary navigation mark uses **only** the pure **Circle ∩ Square** geometric icon (`MbmMark`) — no accompanying navbar wordmark text.
+2. Channel banner (`public/brand/channel-banner.jpg`) blends directly into the `#050505` obsidian canvas.
+3. Never place interactive on-site video embeds on `/episodes` or `/prompts`; always link out to YouTube via crisp `16:9` thumbnails.

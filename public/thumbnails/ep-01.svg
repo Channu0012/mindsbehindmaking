@@ -1,0 +1,19 @@
+<svg width="1280" height="720" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="720" fill="#050505" />
+  <rect x="32" y="32" width="1216" height="656" rx="18" stroke="#22211E" stroke-width="2" />
+  <g opacity="0.18">
+    <line x1="160" y1="32" x2="160" y2="688" stroke="#F4F1EA" stroke-dasharray="4 8" />
+    <line x1="1120" y1="32" x2="1120" y2="688" stroke="#F4F1EA" stroke-dasharray="4 8" />
+    <line x1="32" y1="540" x2="1248" y2="540" stroke="#F4F1EA" stroke-dasharray="4 8" />
+  </g>
+  <circle cx="960" cy="360" r="190" stroke="#22211E" stroke-width="2" />
+  <circle cx="960" cy="360" r="110" fill="#0E0E0D" stroke="#C8933C" stroke-width="2" />
+  <path d="M936 330 L936 354 A24 24 0 1 1 960 330 Z" fill="#F4F1EA" />
+  <path d="M960 330 L980 330 L980 374 L936 374 L936 354 A24 24 0 0 0 960 330 Z" fill="#F4F1EA" />
+  <path d="M936 330 L960 330 A24 24 0 0 1 936 354 Z" fill="#C8933C" />
+  <text x="96" y="132" fill="#C8933C" font-family="ui-monospace, monospace" font-size="22" letter-spacing="4">EPISODE 01 · SEASON 01</text>
+  <text x="96" y="256" fill="#F4F1EA" font-family="system-ui, sans-serif" font-size="68" font-weight="600" letter-spacing="-2">Design Systems</text>
+  <text x="96" y="336" fill="#F4F1EA" font-family="system-ui, sans-serif" font-size="68" font-weight="600" letter-spacing="-2">That Ship Fast.</text>
+  <text x="96" y="424" fill="#A6A196" font-family="system-ui, sans-serif" font-size="28">Tokens, darkroom contrast, and zero-bloat component craft.</text>
+  <text x="96" y="616" fill="#847F75" font-family="ui-monospace, monospace" font-size="20" letter-spacing="3">MINDS BEHIND MAKING · CHANNU PATIL</text>
+</svg>
